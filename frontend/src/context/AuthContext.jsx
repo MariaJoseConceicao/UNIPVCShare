@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { api, TOKEN_KEY } from '../lib/api.js';
+import { api, AUTH_EXPIRED_EVENT, TOKEN_KEY } from '../lib/api.js';
 import { AuthContext } from './useAuth.js';
 
 export function AuthProvider({ children }) {
@@ -22,6 +22,13 @@ export function AuthProvider({ children }) {
     setUser(null);
     setCheckedToken(null);
   }, []);
+
+  // api.js fires this when the server rejects our token (e.g. it expired).
+  // Logging out makes ProtectedRoute send the user to /login.
+  useEffect(() => {
+    window.addEventListener(AUTH_EXPIRED_EVENT, logout);
+    return () => window.removeEventListener(AUTH_EXPIRED_EVENT, logout);
+  }, [logout]);
 
   // On start-up, load the user for a saved token; drop the token if it is invalid.
   useEffect(() => {
