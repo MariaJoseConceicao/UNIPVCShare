@@ -6,36 +6,39 @@ const AuthContext = createContext(null);
 export function AuthProvider({ children }) {
   const [token, setToken] = useState(() => localStorage.getItem(TOKEN_KEY));
   const [user, setUser] = useState(null);
-  const [loading, setLoading] = useState(Boolean(token));
+  // The token whose user has already been loaded (or came from login/register).
+  const [checkedToken, setCheckedToken] = useState(null);
+  const loading = Boolean(token) && checkedToken !== token;
 
   const saveSession = useCallback(({ token: newToken, user: newUser }) => {
     localStorage.setItem(TOKEN_KEY, newToken);
     setToken(newToken);
     setUser(newUser);
+    setCheckedToken(newToken);
   }, []);
 
   const logout = useCallback(() => {
     localStorage.removeItem(TOKEN_KEY);
     setToken(null);
     setUser(null);
+    setCheckedToken(null);
   }, []);
 
-  // On start-up (or token change) load the current user; drop invalid tokens.
+  // On start-up, load the user for a saved token; drop the token if it is invalid.
   useEffect(() => {
-    if (!token) {
-      setLoading(false);
-      return;
-    }
+    if (!token || checkedToken === token) return;
     let cancelled = false;
-    setLoading(true);
     api('/api/users/me')
-      .then((me) => !cancelled && setUser(me))
-      .catch(() => !cancelled && logout())
-      .finally(() => !cancelled && setLoading(false));
+      .then((me) => {
+        if (cancelled) return;
+        setUser(me);
+        setCheckedToken(token);
+      })
+      .catch(() => !cancelled && logout());
     return () => {
       cancelled = true;
     };
-  }, [token, logout]);
+  }, [token, checkedToken, logout]);
 
   const login = useCallback(
     async (email, password) => {
