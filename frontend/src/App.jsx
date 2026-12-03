@@ -5,6 +5,7 @@ import ProtectedRoute from './components/ProtectedRoute.jsx';
 import Login from './pages/Login.jsx';
 import Register from './pages/Register.jsx';
 import Profile from './pages/Profile.jsx';
+import NotFound from './pages/NotFound.jsx';
 
 // TODO (members B and C): replace this placeholder and add the other pages
 // (Home, AddTopic, MaterialDetail, Requests, Chat) once they export a component.
@@ -25,6 +26,8 @@ export default function App() {
             <Route element={<ProtectedRoute />}>
               <Route path="/profile" element={<Profile />} />
             </Route>
+            {/* Keep this last: any address without a route shows the 404 page. */}
+            <Route path="*" element={<NotFound />} />
           </Routes>
         </div>
       </AuthProvider>
