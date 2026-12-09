@@ -130,4 +130,35 @@ router.get('/me/history', async (req, res) => {
   }
 });
 
+const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+// GET /api/users/:id -> public profile { id, name, school, created_at, materials }
+// No email: other users only see what is needed to know who they trade with.
+// Materials that are already closed are left out.
+// Keep this route last, so it does not catch /me, /me/history, ...
+router.get('/:id', async (req, res) => {
+  const { id } = req.params;
+  if (!UUID_RE.test(id)) {
+    return res.status(404).json({ error: 'User not found' });
+  }
+
+  try {
+    const [user, materials] = await Promise.all([
+      pool.query('SELECT id, name, school, created_at FROM users WHERE id = $1', [id]),
+      pool.query(
+        `SELECT id, title, category, mode, location, image_url, status, created_at
+           FROM materials
+          WHERE owner_id = $1 AND status <> 'closed'
+          ORDER BY created_at DESC`,
+        [id],
+      ),
+    ]);
+    if (!user.rows[0]) return res.status(404).json({ error: 'User not found' });
+    res.json({ ...user.rows[0], materials: materials.rows });
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ error: 'Could not load user' });
+  }
+});
+
 export default router;
