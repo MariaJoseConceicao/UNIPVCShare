@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useAuth } from '../context/useAuth.js';
 import { api } from '../lib/api.js';
+import ChangePassword from '../components/ChangePassword.jsx';
 
 const inputClass =
   'mt-1 w-full rounded border border-gray-300 px-3 py-2 focus:border-emerald-500 focus:outline-none';
@@ -160,6 +161,8 @@ export default function Profile() {
           </dl>
         )}
       </section>
+
+      <ChangePassword />
 
       {historyError && <p className="text-sm text-red-600">{historyError}</p>}
       {!history && !historyError && <p className="text-sm text-gray-500">Loading history…</p>}
