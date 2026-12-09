@@ -49,7 +49,11 @@ function RequestItem({ request, otherLabel }) {
           {request.material_title}
         </Link>
         <p className="text-xs text-gray-500">
-          {otherLabel}: {request.other_user_name} · {formatDate(request.created_at)}
+          {otherLabel}:{' '}
+          <Link to={`/users/${request.other_user_id}`} className="text-emerald-700 hover:underline">
+            {request.other_user_name}
+          </Link>{' '}
+          · {formatDate(request.created_at)}
         </p>
       </div>
       <Badge status={request.status} />
