@@ -6,7 +6,8 @@ import Login from './pages/Login.jsx';
 import Register from './pages/Register.jsx';
 import Profile from './pages/Profile.jsx';
 import NotFound from './pages/NotFound.jsx';
-
+import Chat from './pages/Chat';
+import Requests from './pages/Requests';
 // TODO (members B and C): replace this placeholder and add the other pages
 // (Home, AddTopic, MaterialDetail, Requests, Chat) once they export a component.
 function HomePlaceholder() {
@@ -25,7 +26,10 @@ export default function App() {
             <Route path="/register" element={<Register />} />
             <Route element={<ProtectedRoute />}>
               <Route path="/profile" element={<Profile />} />
+              <Route path="/requests" element={<Requests />} />
             </Route>
+            
+<Route path="/requests" element={<Requests />} /><Route path="/chat/:requestId" element={<Chat />} />
             {/* Keep this last: any address without a route shows the 404 page. */}
             <Route path="*" element={<NotFound />} />
           </Routes>

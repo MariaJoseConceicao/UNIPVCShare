@@ -1,0 +1,49 @@
+/* --- Page container --- */
+.req-page { max-width: 720px; margin: 24px auto; padding: 0 16px; }
+.req-title { font-size: 1.5rem; margin-bottom: 16px; }
+
+/* --- Tabs --- */
+.req-tabs { display: flex; gap: 8px; margin-bottom: 16px; }
+.req-tab {
+  padding: 8px 16px;
+  border: 1px solid #ddd;
+  border-radius: 999px;
+  background: #fff;
+  cursor: pointer;
+}
+.req-tab.active { background: #111; color: #fff; border-color: #111; }
+
+/* --- Error messages and empty list --- */
+.req-error { background: #fdecec; color: #b3261e; padding: 8px 12px; border-radius: 8px; margin-bottom: 12px; }
+.req-empty { color: #888; text-align: center; margin-top: 32px; }
+
+/* --- Cards --- */
+.req-list { display: flex; flex-direction: column; gap: 12px; }
+.req-card { border: 1px solid #e5e5e5; border-radius: 16px; padding: 16px; background: #fff; }
+.req-card-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.req-material { font-size: 1.05rem; margin: 0; }
+.req-meta { color: #666; font-size: 0.85rem; margin: 6px 0; }
+.req-note { font-style: italic; color: #444; margin: 8px 0; }
+
+/* --- Status badges --- */
+.req-badge { font-size: 0.75rem; padding: 3px 10px; border-radius: 999px; background: #eee; color: #333; white-space: nowrap; }
+.req-badge-pending { background: #fff4d6; color: #8a6100; }
+.req-badge-accepted { background: #e3f6e8; color: #1b6b32; }
+.req-badge-declined, .req-badge-cancelled { background: #fdecec; color: #b3261e; }
+.req-badge-completed { background: #111; color: #fff; }
+
+/* --- Buttons --- */
+.req-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.req-btn {
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid #111;
+  font-size: 0.85rem;
+  cursor: pointer;
+  text-decoration: none;
+  background: #fff;
+  color: #111;
+}
+.req-btn-primary { background: #111; color: #fff; }
+.req-btn-danger { border-color: #b3261e; color: #b3261e; }
+.req-btn:disabled { opacity: 0.4; cursor: not-allowed; }
