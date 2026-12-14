@@ -246,12 +246,12 @@ This way each person only edits their own files, and `server.js` and `App.jsx` d
 
 ### Member A: Users (`feature/auth-profile`)
 Files: `routes/auth.routes.js`, `routes/users.routes.js`, `middleware/auth.js`, `context/AuthContext.jsx`, `components/Navbar.jsx`, `components/ProtectedRoute.jsx`, `pages/Login.jsx`, `pages/Register.jsx`, `pages/Profile.jsx`
-- [ ] Register (`POST /api/auth/register`) with hashed password
-- [ ] Login (`POST /api/auth/login`) returning the JWT token
-- [ ] `auth.js` middleware that validates the token on protected routes
-- [ ] View and edit profile (`GET/PUT /api/users/me`)
-- [ ] History: shared materials and requests made and received (`GET /api/users/me/history`)
-- [ ] Frontend: `AuthContext` (stores token and user), `ProtectedRoute`, `Navbar`, Login, Register and Profile pages
+- [x] Register (`POST /api/auth/register`) with hashed password
+- [x] Login (`POST /api/auth/login`) returning the JWT token
+- [x] `auth.js` middleware that validates the token on protected routes
+- [x] View and edit profile (`GET/PUT /api/users/me`)
+- [x] History: shared materials and requests made and received (`GET /api/users/me/history`)
+- [x] Frontend: `AuthContext` (stores token and user), `ProtectedRoute`, `Navbar`, Login, Register and Profile pages
 
 ### Member B: Materials (`feature/materials`)
 Files: `routes/materials.routes.js`, `config/cloudinary.js`, `components/MaterialCard.jsx`, `pages/Home.jsx`, `pages/AddTopic.jsx`, `pages/MaterialDetail.jsx`
@@ -375,6 +375,6 @@ They happen when two people change the same lines. VS Code shows both versions a
 
 | Name | Part |
 |---|---|
-| _(name)_ | A: Users |
+| Radek Chuděj | A: Users |
 | _(name)_ | B: Materials |
 | _(name)_ | C: Requests and chat |
