@@ -36,12 +36,50 @@ async function findMaterial(id) {
   return rows[0] ?? null;
 }
 
-// GET /api/materials -> material[]
-// Filters (search, location, category, mode) are added in the next step.
-router.get('/', async (_req, res) => {
+// Escapes the LIKE wildcards (% and _) so the user's text is matched literally.
+function escapeLike(text) {
+  return text.replace(/[\\%_]/g, '\\$&');
+}
+
+// GET /api/materials?search=&location=&category=&mode= -> material[]
+// Every filter is optional and they can be combined.
+// search looks for the text in the title and in the description (case insensitive).
+router.get('/', async (req, res) => {
+  const search = String(req.query.search ?? '').trim();
+  const location = String(req.query.location ?? '').trim();
+  const category = String(req.query.category ?? '').trim();
+  const mode = String(req.query.mode ?? '').trim();
+
+  if (location && !LOCATIONS.includes(location)) return badRequest(res, 'Invalid location');
+  if (category && !CATEGORIES.includes(category)) return badRequest(res, 'Invalid category');
+  if (mode && !MODES.includes(mode)) return badRequest(res, 'Invalid mode');
+
+  const conditions = [];
+  const params = [];
+
+  if (search) {
+    params.push(`%${escapeLike(search)}%`);
+    conditions.push(`(m.title ILIKE $${params.length} OR m.description ILIKE $${params.length})`);
+  }
+  if (location) {
+    params.push(location);
+    conditions.push(`m.location = $${params.length}`);
+  }
+  if (category) {
+    params.push(category);
+    conditions.push(`m.category = $${params.length}`);
+  }
+  if (mode) {
+    params.push(mode);
+    conditions.push(`m.mode = $${params.length}`);
+  }
+
+  const where = conditions.length ? `WHERE ${conditions.join(' AND ')}` : '';
+
   try {
     const { rows } = await pool.query(
-      `SELECT ${MATERIAL_FIELDS} ${MATERIAL_FROM} ORDER BY m.created_at DESC`,
+      `SELECT ${MATERIAL_FIELDS} ${MATERIAL_FROM} ${where} ORDER BY m.created_at DESC`,
+      params,
     );
     res.json(rows);
   } catch (err) {
