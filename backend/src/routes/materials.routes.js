@@ -1,6 +1,7 @@
 import { Router } from 'express';
 import { pool } from '../db.js';
 import { requireAuth } from '../middleware/auth.js';
+import { deleteImage, imageUpload, uploadImage } from '../config/cloudinary.js';
 
 const router = Router();
 
@@ -10,7 +11,7 @@ const LOCATIONS = ['Viana do Castelo', 'Ponte de Lima', 'Melgaço', 'Arcos de Va
 const STATUSES = ['available', 'reserved', 'closed'];
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
-// image_url stays null until the Cloudinary upload step.
+// image_url is the Cloudinary URL of the material's picture (null when it has none).
 const MATERIAL_FIELDS = `
   m.id, m.owner_id, m.title, m.description, m.category, m.mode,
   m.location, m.image_url, m.status, m.created_at, u.name AS owner_name
@@ -102,8 +103,9 @@ router.get('/:id', async (req, res) => {
   }
 });
 
-// POST /api/materials  { title, description?, category, mode, location } -> material
-router.post('/', requireAuth, async (req, res) => {
+// POST /api/materials  multipart/form-data (or JSON without image)
+//   { title, description?, category, mode, location, image? (file) } -> material
+router.post('/', requireAuth, imageUpload, async (req, res) => {
   const title = String(req.body?.title ?? '').trim();
   const description = String(req.body?.description ?? '').trim();
   const category = String(req.body?.category ?? '').trim();
@@ -117,25 +119,40 @@ router.post('/', requireAuth, async (req, res) => {
   if (!MODES.includes(mode)) return badRequest(res, 'Invalid mode');
   if (!LOCATIONS.includes(location)) return badRequest(res, 'Invalid location');
 
+  // The image is only uploaded after the fields are valid.
+  let imageUrl = null;
+  if (req.file) {
+    try {
+      imageUrl = await uploadImage(req.file.buffer);
+    } catch (err) {
+      console.error(err);
+      return res.status(502).json({ error: 'Could not upload image' });
+    }
+  }
+
   try {
     const { rows } = await pool.query(
-      `INSERT INTO materials (owner_id, title, description, category, mode, location, status)
-       VALUES ($1, $2, $3, $4, $5, $6, 'available')
+      `INSERT INTO materials (owner_id, title, description, category, mode, location, image_url, status)
+       VALUES ($1, $2, $3, $4, $5, $6, $7, 'available')
        RETURNING id`,
-      [req.user.id, title, description, category, mode, location],
+      [req.user.id, title, description, category, mode, location, imageUrl],
     );
     res.status(201).json(await findMaterial(rows[0].id));
   } catch (err) {
     console.error(err);
+    if (imageUrl) await deleteImage(imageUrl); // do not leave an unused image on Cloudinary
     res.status(500).json({ error: 'Could not create material' });
   }
 });
 
-// PUT /api/materials/:id  { title?, description?, category?, mode?, location?, status? } -> material
-router.put('/:id', requireAuth, async (req, res) => {
+// PUT /api/materials/:id  multipart/form-data (or JSON)
+//   { title?, description?, category?, mode?, location?, status?, image? (file), removeImage? } -> material
+// Sending a new image replaces the old one; removeImage=true removes it.
+router.put('/:id', requireAuth, imageUpload, async (req, res) => {
   if (!isUuid(req.params.id)) return badRequest(res, 'Invalid material id');
 
   const { title, description, category, mode, location, status } = req.body ?? {};
+  const removeImage = String(req.body?.removeImage ?? '') === 'true';
 
   if (title !== undefined && !String(title).trim()) return badRequest(res, 'Title cannot be empty');
   if (title !== undefined && String(title).trim().length > 120) return badRequest(res, 'Title is too long');
@@ -151,13 +168,36 @@ router.put('/:id', requireAuth, async (req, res) => {
   }
   if (status !== undefined && !STATUSES.includes(String(status))) return badRequest(res, 'Invalid status');
 
+  let oldImageUrl;
   try {
-    const existing = await pool.query('SELECT owner_id FROM materials WHERE id = $1', [req.params.id]);
+    const existing = await pool.query('SELECT owner_id, image_url FROM materials WHERE id = $1', [
+      req.params.id,
+    ]);
     if (!existing.rows[0]) return res.status(404).json({ error: 'Material not found' });
     if (existing.rows[0].owner_id !== req.user.id) {
       return res.status(403).json({ error: 'You can only edit your own materials' });
     }
+    oldImageUrl = existing.rows[0].image_url;
+  } catch (err) {
+    console.error(err);
+    return res.status(500).json({ error: 'Could not update material' });
+  }
 
+  // undefined = keep the current image, null = remove it, string = new image.
+  let newImageUrl;
+  if (req.file) {
+    try {
+      newImageUrl = await uploadImage(req.file.buffer);
+    } catch (err) {
+      console.error(err);
+      return res.status(502).json({ error: 'Could not upload image' });
+    }
+  } else if (removeImage) {
+    newImageUrl = null;
+  }
+  const imageChanged = newImageUrl !== undefined;
+
+  try {
     const { rows } = await pool.query(
       `UPDATE materials
           SET title = COALESCE($1, title),
@@ -165,8 +205,9 @@ router.put('/:id', requireAuth, async (req, res) => {
               category = COALESCE($3, category),
               mode = COALESCE($4, mode),
               location = COALESCE($5, location),
-              status = COALESCE($6, status)
-        WHERE id = $7
+              status = COALESCE($6, status),
+              image_url = CASE WHEN $7 THEN $8 ELSE image_url END
+        WHERE id = $9
         RETURNING id`,
       [
         title === undefined ? null : String(title).trim(),
@@ -175,12 +216,16 @@ router.put('/:id', requireAuth, async (req, res) => {
         mode === undefined ? null : String(mode),
         location === undefined ? null : String(location),
         status === undefined ? null : String(status),
+        imageChanged,
+        imageChanged ? newImageUrl : null,
         req.params.id,
       ],
     );
+    if (imageChanged && oldImageUrl) await deleteImage(oldImageUrl);
     res.json(await findMaterial(rows[0].id));
   } catch (err) {
     console.error(err);
+    if (newImageUrl) await deleteImage(newImageUrl);
     res.status(500).json({ error: 'Could not update material' });
   }
 });
@@ -190,13 +235,16 @@ router.delete('/:id', requireAuth, async (req, res) => {
   if (!isUuid(req.params.id)) return badRequest(res, 'Invalid material id');
 
   try {
-    const existing = await pool.query('SELECT owner_id FROM materials WHERE id = $1', [req.params.id]);
+    const existing = await pool.query('SELECT owner_id, image_url FROM materials WHERE id = $1', [
+      req.params.id,
+    ]);
     if (!existing.rows[0]) return res.status(404).json({ error: 'Material not found' });
     if (existing.rows[0].owner_id !== req.user.id) {
       return res.status(403).json({ error: 'You can only delete your own materials' });
     }
 
     await pool.query('DELETE FROM materials WHERE id = $1', [req.params.id]);
+    await deleteImage(existing.rows[0].image_url); // also remove its picture from Cloudinary
     res.status(204).end();
   } catch (err) {
     if (err.code === '23503') {
