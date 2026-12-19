@@ -7,7 +7,7 @@ const router = Router();
 
 // Only IPVC addresses can create an account (the email is lowercased first).
 const IPVC_EMAIL_RE = /^[^\s@]+@ipvc\.pt$/;
-const PUBLIC_USER = 'id, name, email, school, created_at';
+const PUBLIC_USER = 'id, name, email, school, avatar_url, created_at';
 
 // POST /api/auth/register  { name, email, password, school? } -> { token, user }
 router.post('/register', async (req, res) => {
