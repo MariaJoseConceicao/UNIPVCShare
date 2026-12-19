@@ -1,0 +1,126 @@
+/* --- Page container and colors (change the variables to change the theme) --- */
+.chat-page {
+  --chat-mine-bg: #111;
+  --chat-mine-text: #fff;
+  --chat-their-bg: #eceff1;
+  --chat-their-text: #111;
+
+  max-width: 720px;
+  height: min(80vh, 720px);
+  margin: 16px auto;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border: 1px solid #e5e5e5;
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+/* --- Header --- */
+.chat-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  border-bottom: 1px solid #eee;
+}
+.chat-title { font-weight: 600; }
+.chat-subtitle { font-size: 0.8rem; color: #777; }
+
+/* --- Avatar with the user's initial --- */
+.chat-avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #111;
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.chat-avatar-lg { width: 40px; height: 40px; font-size: 1rem; }
+.chat-avatar-spacer { width: 28px; flex-shrink: 0; }
+
+/* --- Notices --- */
+.chat-banner {
+  padding: 6px 16px;
+  font-size: 0.8rem;
+  text-align: center;
+  background: #f5f5f5;
+  color: #555;
+}
+.chat-banner-error { background: #fdecec; color: #b3261e; }
+
+/* --- Message area --- */
+.chat-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px;
+  background: #fafafa;
+}
+.chat-empty { text-align: center; color: #999; margin-top: 40px; }
+
+/* --- Message row (left/right alignment) --- */
+.chat-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  margin-top: 2px;
+}
+.chat-row.group-start { margin-top: 12px; }
+.chat-row.mine { justify-content: flex-end; }
+
+/* --- Message bubbles --- */
+.chat-bubble {
+  max-width: 70%;
+  padding: 8px 14px;
+  border-radius: 18px;
+  font-size: 0.95rem;
+  line-height: 1.35;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.chat-bubble.mine { background: var(--chat-mine-bg); color: var(--chat-mine-text); }
+.chat-bubble.theirs { background: var(--chat-their-bg); color: var(--chat-their-text); }
+
+/* "Joined" corners within the same message group */
+.chat-bubble.mine.not-first { border-top-right-radius: 4px; }
+.chat-bubble.mine.not-last { border-bottom-right-radius: 4px; }
+.chat-bubble.theirs.not-first { border-top-left-radius: 4px; }
+.chat-bubble.theirs.not-last { border-bottom-left-radius: 4px; }
+
+/* --- Timestamp below the group --- */
+.chat-time { font-size: 0.7rem; color: #999; margin-top: 2px; }
+.chat-time.mine { text-align: right; padding-right: 4px; }
+.chat-time.theirs { padding-left: 36px; } /* Aligns with the bubble (avatar + spacer). */
+
+/* --- Message input form --- */
+.chat-form {
+  display: flex;
+  gap: 8px;
+  padding: 12px;
+  border-top: 1px solid #eee;
+  background: #fff;
+}
+.chat-input {
+  flex: 1;
+  border: none;
+  outline: none;
+  background: #f0f2f5;
+  border-radius: 999px;
+  padding: 10px 16px;
+  font-size: 0.95rem;
+}
+.chat-send {
+  width: 40px;
+  height: 40px;
+  border: none;
+  border-radius: 50%;
+  background: #111;
+  color: #fff;
+  cursor: pointer;
+}
+.chat-send:disabled, .chat-input:disabled { opacity: 0.4; cursor: not-allowed; }
