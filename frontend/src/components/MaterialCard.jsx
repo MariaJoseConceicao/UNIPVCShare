@@ -10,13 +10,15 @@ export default function MaterialCard({ material }) {
       to={`/materials/${material.id}`}
       className="group flex flex-col overflow-hidden rounded-2xl border border-gray-200 bg-white transition hover:border-gray-900"
     >
+      {/* Every image box is 4:3. The image is absolute so a tall photo cannot stretch the box;
+          object-cover fills it and crops what does not fit. */}
       <div className="relative aspect-[4/3] bg-[var(--c-placeholder)]">
         {material.image_url ? (
           <img
             src={material.image_url}
             alt={material.title}
             loading="lazy"
-            className="h-full w-full object-cover"
+            className="absolute inset-0 h-full w-full object-cover"
           />
         ) : (
           <div className="flex h-full items-center justify-center text-sm text-gray-400">No image</div>

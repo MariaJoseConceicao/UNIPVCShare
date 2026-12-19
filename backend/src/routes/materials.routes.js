@@ -45,6 +45,7 @@ function escapeLike(text) {
 // GET /api/materials?search=&location=&category=&mode= -> material[]
 // Every filter is optional and they can be combined.
 // search looks for the text in the title and in the description (case insensitive).
+// Closed materials (their request was completed) are never listed.
 router.get('/', async (req, res) => {
   const search = String(req.query.search ?? '').trim();
   const location = String(req.query.location ?? '').trim();
@@ -55,7 +56,7 @@ router.get('/', async (req, res) => {
   if (category && !CATEGORIES.includes(category)) return badRequest(res, 'Invalid category');
   if (mode && !MODES.includes(mode)) return badRequest(res, 'Invalid mode');
 
-  const conditions = [];
+  const conditions = ["m.status <> 'closed'"];
   const params = [];
 
   if (search) {
@@ -75,7 +76,7 @@ router.get('/', async (req, res) => {
     conditions.push(`m.mode = $${params.length}`);
   }
 
-  const where = conditions.length ? `WHERE ${conditions.join(' AND ')}` : '';
+  const where = `WHERE ${conditions.join(' AND ')}`;
 
   try {
     const { rows } = await pool.query(
