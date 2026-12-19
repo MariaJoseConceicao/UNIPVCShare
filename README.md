@@ -139,6 +139,8 @@ CLIENT_URL=http://localhost:5173
 CLOUDINARY_CLOUD_NAME=
 CLOUDINARY_API_KEY=
 CLOUDINARY_API_SECRET=
+MAIL_SCRIPT_URL=
+MAIL_SCRIPT_SECRET=
 ```
 
 | Variable | What to put |
@@ -148,6 +150,7 @@ CLOUDINARY_API_SECRET=
 | `JWT_SECRET` | received privately; it must be **the same for everyone**, otherwise a login created on one machine is not valid on another |
 | `CLIENT_URL` | `http://localhost:5173` in development |
 | `CLOUDINARY_*` | Cloudinary credentials, received privately (only needed once image upload starts) |
+| `MAIL_SCRIPT_URL`, `MAIL_SCRIPT_SECRET` | Google Apps Script web app that sends the registration code by email. Leave them empty in development: the code is then printed in the backend terminal |
 
 Writing rules: **no quotes, no spaces around the `=`** and no text after the URL. The `DATABASE_URL` must end with `/postgres`.
 
@@ -168,6 +171,7 @@ The `database/schema.sql` file stays in the repository as documentation of the s
 | `requests` | lend/swap/give requests (material, requester, owner, status) |
 | `messages` | chat messages, linked to a request |
 | `favorites` | each user's favourites |
+| `pending_registrations` | sign-ups waiting for the email code (moved to `users` once the code is confirmed) |
 
 Allowed values:
 - **category:** `book`, `notes`, `calculator`, `other`
@@ -285,7 +289,8 @@ Ids are UUIDs. Routes marked with ✔ require the token in the `Authorization: B
 
 | Method | Route | Token | Description | Member |
 |---|---|---|---|---|
-| POST | `/api/auth/register` | – | create account; returns `{ token, user }` | A |
+| POST | `/api/auth/register` | – | start a registration: emails a 6-digit code | A |
+| POST | `/api/auth/register/verify` | – | confirm the code and create the account; returns `{ token, user }` | A |
 | POST | `/api/auth/login` | – | log in; returns `{ token, user }` | A |
 | GET / PUT | `/api/users/me` | ✔ | view / edit profile | A |
 | GET | `/api/users/me/history` | ✔ | my materials and requests | A |

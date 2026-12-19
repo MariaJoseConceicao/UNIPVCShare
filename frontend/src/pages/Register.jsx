@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/useAuth.js';
+import ConfirmCode from '../components/ConfirmCode.jsx';
 
 // The backend checks this too; here it only gives a faster answer.
 const IPVC_EMAIL_RE = /^[^\s@]+@ipvc\.pt$/i;
@@ -9,13 +10,25 @@ const inputClass =
   'input mt-1';
 
 export default function Register() {
-  const { register } = useAuth();
+  const { register, confirmRegistration } = useAuth();
   const navigate = useNavigate();
   const [form, setForm] = useState({ name: '', email: '', password: '', confirm: '', school: '' });
   const [error, setError] = useState('');
   const [submitting, setSubmitting] = useState(false);
+  const [codeSent, setCodeSent] = useState(false); // true = second step, waiting for the code
 
   const update = (field) => (e) => setForm({ ...form, [field]: e.target.value });
+
+  // Sends the form; the server answers by emailing a code.
+  function requestCode() {
+    const { confirm: _confirm, ...fields } = form;
+    return register(fields);
+  }
+
+  async function confirmCode(code) {
+    await confirmRegistration({ email: form.email, password: form.password, code });
+    navigate('/', { replace: true });
+  }
 
   async function handleSubmit(e) {
     e.preventDefault();
@@ -28,14 +41,24 @@ export default function Register() {
 
     setSubmitting(true);
     try {
-      const { confirm: _confirm, ...fields } = form;
-      await register(fields);
-      navigate('/', { replace: true });
+      await requestCode();
+      setCodeSent(true);
     } catch (err) {
       setError(err.message);
     } finally {
       setSubmitting(false);
     }
+  }
+
+  if (codeSent) {
+    return (
+      <ConfirmCode
+        email={form.email.trim().toLowerCase()}
+        onConfirm={confirmCode}
+        onResend={requestCode}
+        onBack={() => setCodeSent(false)}
+      />
+    );
   }
 
   return (
@@ -96,7 +119,7 @@ export default function Register() {
           disabled={submitting}
           className="btn btn-primary w-full"
         >
-          {submitting ? 'Creating…' : 'Register'}
+          {submitting ? 'Sending code…' : 'Register'}
         </button>
       </form>
       <p className="mt-4 text-center text-sm text-gray-600">
