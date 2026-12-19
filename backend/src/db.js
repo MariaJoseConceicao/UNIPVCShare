@@ -2,5 +2,5 @@ import pg from 'pg';
 
 export const pool = new pg.Pool({
   connectionString: process.env.DATABASE_URL,
-  ssl: { rejectUnauthorized: false }, // o Supabase exige SSL
+  ssl: { rejectUnauthorized: false }, // Supabase requires SSL.
 });

@@ -36,6 +36,11 @@ export default function registerChat(io) {
   });
 
   io.on('connection', (socket) => {
+    // --- Personal user room ---
+    // Used to send new-message notices on any app page,
+    // even when the user is not inside the conversation.
+    socket.join(`user:${socket.userId}`);
+
     // --- Join a request room and receive its message history ---
     socket.on('request:join', async (requestId, ack) => {
       try {
@@ -103,6 +108,26 @@ export default function registerChat(io) {
 
         // Send to everyone in the room (including the sender).
         io.to(`request:${requestId}`).emit('message:new', { requestId, ...rows[0] });
+
+        // Notify the other participant in their personal room.
+        // It has its own try/catch: if the notice fails, the message is already saved
+        // and the sender should not see an error.
+        try {
+          const otherId =
+            request.owner_id === socket.userId ? request.requester_id : request.owner_id;
+          const { rows: sender } = await pool.query(
+            'SELECT name FROM users WHERE id = $1',
+            [socket.userId]
+          );
+          io.to(`user:${otherId}`).emit('message:notify', {
+            requestId: request.id,
+            senderName: sender[0]?.name || 'Alguém',
+            text: clean.slice(0, 100), // Only the beginning, to keep the notice small.
+          });
+        } catch (err) {
+          console.error('Erro ao enviar aviso de mensagem:', err);
+        }
+
         ack?.({ ok: true });
       } catch {
         ack?.({ ok: false, error: 'Erro ao gravar mensagem' });

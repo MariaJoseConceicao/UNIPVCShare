@@ -50,7 +50,7 @@ function RequestCard({ request, kind, busy, onChangeStatus }) {
 
       {/* The other person and when the request was made */}
       <p className="req-meta">
-        {kind === 'received' ? 'Pedido por' : 'Pedido a'} <strong>{request.other_user_name}</strong>
+        {kind === 'received' ? 'Requested by' : 'Request to'} <strong>{request.other_user_name}</strong>
         {' · '}
         {formatDate(request.created_at)}
       </p>
@@ -73,7 +73,7 @@ function RequestCard({ request, kind, busy, onChangeStatus }) {
 
         {/* The chat identifies you through the login token, so the link needs no additional data. */}
         <Link className="req-btn req-btn-outline" to={`/chat/${request.id}`}>
-          {isActive ? 'Abrir chat' : 'Ver conversa'}
+          {isActive ? 'Open chat' : 'View conversation'}
         </Link>
       </div>
     </article>
@@ -128,10 +128,10 @@ export default function Requests() {
       {/* Tabs: received (I own the material) and sent (I made the request) */}
       <div className="req-tabs">
         <button className={`req-tab ${tab === 'received' ? 'active' : ''}`} onClick={() => setTab('received')}>
-          Recebidos ({data.received.length})
+          Received ({data.received.length})
         </button>
         <button className={`req-tab ${tab === 'sent' ? 'active' : ''}`} onClick={() => setTab('sent')}>
-          Enviados ({data.sent.length})
+          Sent ({data.sent.length})
         </button>
       </div>
 

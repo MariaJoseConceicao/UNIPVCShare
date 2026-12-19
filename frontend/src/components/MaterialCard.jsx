@@ -1,6 +1,8 @@
 import { Link } from 'react-router-dom';
 import { categoryLabel, MODE_COLORS, modeLabel, STATUS_COLORS, statusLabel } from '../lib/materials.js';
 
+import FavButton from './FavButton.jsx';
+
 // Card used in the Home grid. The whole card opens the product page.
 export default function MaterialCard({ material }) {
   return (
@@ -26,6 +28,9 @@ export default function MaterialCard({ material }) {
             {statusLabel(material.status)}
           </span>
         )}
+
+  
+        <FavButton materialId={material.id} ownerId={material.owner_id} variant="card" />
       </div>
 
       <div className="flex flex-1 flex-col gap-2 p-4">

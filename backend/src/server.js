@@ -1,4 +1,4 @@
-// --- Configuração e dependências ---
+// --- Configuration and dependencies ---
 import 'dotenv/config';
 import http from 'http';
 import express from 'express';
@@ -6,14 +6,14 @@ import cors from 'cors';
 import { Server } from 'socket.io';
 import { pool } from './db.js';
 
-// --- Rotas existentes (auth e utilizadores) ---
+// --- Existing routes (auth and users) ---
 import authRoutes from './routes/auth.routes.js';
 import usersRoutes from './routes/users.routes.js';
 
-// --- Rota do colega: materiais ---
+// --- Materials route ---
 import materialsRoutes from './routes/materials.routes.js';
 
-// --- A tua parte: pedidos, favoritos e chat ---
+// --- Requests, favourites and chat routes ---
 import requestsRouter from './routes/requests.routes.js';
 import favoritesRouter from './routes/favorites.routes.js';
 import registerChat from './sockets/chat.js'; // The .js extension is required in ES modules.
@@ -24,14 +24,14 @@ const app = express();
 app.use(cors({ origin: process.env.CLIENT_URL }));
 app.use(express.json());
 
-// Rotas base
+// Base routes
 app.use('/api/auth', authRoutes);
 app.use('/api/users', usersRoutes);
 
-// Rota do colega
+// Materials route
 app.use('/api/materials', materialsRoutes);
 
-// A tua parte
+// Requests, favourites and chat routes
 app.use('/api/requests', requestsRouter);
 app.use('/api/favorites', favoritesRouter);
 

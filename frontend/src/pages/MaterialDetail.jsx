@@ -4,6 +4,9 @@ import { useAuth } from '../context/useAuth.js';
 import { api } from '../lib/api.js';
 import { categoryLabel, MODE_COLORS, modeLabel, STATUS_COLORS, statusLabel } from '../lib/materials.js';
 
+import RequestButton from '../components/RequestButton.jsx';
+import FavButton from '../components/FavButton.jsx';
+
 function formatDate(value) {
   return new Date(value).toLocaleDateString();
 }
@@ -20,6 +23,7 @@ export default function MaterialDetail() {
   const [deleting, setDeleting] = useState(false);
   const [deleteError, setDeleteError] = useState('');
 
+  // Loads the material whenever the route id changes.
   useEffect(() => {
     let cancelled = false;
     api(`/api/materials/${id}`)
@@ -30,6 +34,7 @@ export default function MaterialDetail() {
     };
   }, [id]);
 
+  // Deletes the material (only the owner sees the button) and returns to Home.
   async function handleDelete() {
     if (!window.confirm('Delete this material? This cannot be undone.')) return;
     setDeleteError('');
@@ -43,8 +48,10 @@ export default function MaterialDetail() {
     }
   }
 
+  // Loading state.
   if (loading) return <p className="p-8 text-center text-gray-500">Loading…</p>;
 
+  // Loading error: material does not exist or the API failed.
   if (result.error) {
     const notFound = result.error.status === 404 || result.error.status === 400;
     return (
@@ -67,6 +74,7 @@ export default function MaterialDetail() {
       </Link>
 
       <div className="mt-3 grid gap-6 overflow-hidden rounded-lg bg-white shadow md:grid-cols-2">
+        {/* Left column: material image (or notice if it has none) */}
         <div className="flex min-h-64 items-center justify-center bg-gray-100">
           {material.image_url ? (
             <img src={material.image_url} alt={material.title} className="max-h-[32rem] w-full object-contain" />
@@ -75,7 +83,9 @@ export default function MaterialDetail() {
           )}
         </div>
 
+        {/* Right column: information and actions */}
         <div className="flex flex-col gap-4 p-6">
+          {/* Labels: mode, category and status */}
           <div className="flex flex-wrap gap-2">
             <span className={`rounded px-2 py-0.5 text-xs font-medium ${MODE_COLORS[material.mode] || 'bg-gray-100'}`}>
               {modeLabel(material.mode)}
@@ -90,6 +100,7 @@ export default function MaterialDetail() {
             </span>
           </div>
 
+          {/* Title and description */}
           <h1 className="text-2xl font-bold text-gray-800">{material.title}</h1>
 
           {material.description ? (
@@ -98,6 +109,7 @@ export default function MaterialDetail() {
             <p className="text-sm italic text-gray-400">No description.</p>
           )}
 
+          {/* Location, owner and publication date */}
           <dl className="grid grid-cols-[auto,1fr] gap-x-6 gap-y-2 text-sm">
             <dt className="text-gray-500">Location</dt>
             <dd className="text-gray-900">{material.location}</dd>
@@ -111,9 +123,8 @@ export default function MaterialDetail() {
             <dd className="text-gray-900">{formatDate(material.created_at)}</dd>
           </dl>
 
-          {/* Member C: the "Request this material" button and the favourite button (FavButton)
-              for logged-in users who are not the owner go in this box. */}
           <div className="mt-auto space-y-2 border-t pt-4 empty:hidden">
+            {/* Owner actions: edit and delete */}
             {isOwner && (
               <>
                 <div className="flex flex-wrap gap-2">
@@ -135,6 +146,8 @@ export default function MaterialDetail() {
                 {deleteError && <p className="text-sm text-red-600">{deleteError}</p>}
               </>
             )}
+
+            {/* Not logged in: prompt to log in and request the material */}
             {!user && (
               <p className="text-sm text-gray-500">
                 <Link
@@ -147,6 +160,9 @@ export default function MaterialDetail() {
                 to request this material.
               </p>
             )}
+
+             <FavButton materialId={material.id} ownerId={material.owner_id} variant="detail" />
+            <RequestButton material={material} user={user} isOwner={isOwner} />
           </div>
         </div>
       </div>
