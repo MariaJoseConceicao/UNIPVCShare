@@ -11,7 +11,7 @@ export async function api(path, { method = 'GET', body, headers = {} } = {}) {
   const token = localStorage.getItem(TOKEN_KEY);
   const isForm = body instanceof FormData;
 
-  const res = await fetch(path, {
+  const res = await fetch(`${import.meta.env.VITE_API_URL ?? ''}${path}`, {
     method,
     headers: {
       ...(body && !isForm ? { 'Content-Type': 'application/json' } : {}),
