@@ -39,11 +39,18 @@ export function imageUpload(req, res, next) {
   });
 }
 
+// Options for uploadImage: profile pictures are cropped to a small square around the face.
+export const AVATAR_UPLOAD = {
+  folder: 'unipvcshare/avatars',
+  transformation: { width: 400, height: 400, crop: 'fill', gravity: 'face' },
+};
+
 // Sends an image buffer to Cloudinary and resolves with its public https URL.
-export function uploadImage(buffer) {
+// options can override the Cloudinary upload options (folder, transformation...).
+export function uploadImage(buffer, options = {}) {
   return new Promise((resolve, reject) => {
     const stream = cloudinary.uploader.upload_stream(
-      { folder: FOLDER, resource_type: 'image' },
+      { folder: FOLDER, ...options, resource_type: 'image' },
       (err, result) => (err ? reject(err) : resolve(result.secure_url)),
     );
     stream.end(buffer);
