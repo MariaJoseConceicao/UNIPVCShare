@@ -8,12 +8,11 @@ import Register from './pages/Register.jsx';
 import Profile from './pages/Profile.jsx';
 import NotFound from './pages/NotFound.jsx';
 import UserProfile from './pages/UserProfile.jsx';
+import Home from './pages/Home.jsx';
+import AddTopic from './pages/AddTopic.jsx';
+import MaterialDetail from './pages/MaterialDetail.jsx';
 
-// TODO (members B and C): replace this placeholder and add the other pages
-// (Home, AddTopic, MaterialDetail, Requests, Chat) once they export a component.
-function HomePlaceholder() {
-  return <h1 className="p-8 text-center text-2xl font-bold text-gray-800">Home</h1>;
-}
+// TODO (member C): add the Requests and Chat pages once they export a component.
 
 export default function App() {
   return (
@@ -22,7 +21,8 @@ export default function App() {
         <div className="min-h-screen bg-gray-50">
           <Navbar />
           <Routes>
-            <Route path="/" element={<HomePlaceholder />} />
+            <Route path="/" element={<Home />} />
+            <Route path="/materials/:id" element={<MaterialDetail />} />
             <Route element={<GuestRoute />}>
               <Route path="/login" element={<Login />} />
               <Route path="/register" element={<Register />} />
@@ -30,6 +30,9 @@ export default function App() {
             <Route element={<ProtectedRoute />}>
               <Route path="/profile" element={<Profile />} />
               <Route path="/users/:id" element={<UserProfile />} />
+              {/* Same form for both; the keys make React start it fresh when switching. */}
+              <Route path="/add" element={<AddTopic key="add" />} />
+              <Route path="/materials/:id/edit" element={<AddTopic key="edit" />} />
             </Route>
             {/* Keep this last: any address without a route shows the 404 page. */}
             <Route path="*" element={<NotFound />} />
