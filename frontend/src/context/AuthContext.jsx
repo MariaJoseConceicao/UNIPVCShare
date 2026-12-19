@@ -55,9 +55,13 @@ export function AuthProvider({ children }) {
     [saveSession],
   );
 
-  const register = useCallback(
-    async (fields) => {
-      const data = await api('/api/auth/register', { method: 'POST', body: fields });
+  // Step 1 of the registration: the server emails a code. There is no account or session yet.
+  const register = useCallback((fields) => api('/api/auth/register', { method: 'POST', body: fields }), []);
+
+  // Step 2: confirms the code, which creates the account and logs the user in.
+  const confirmRegistration = useCallback(
+    async ({ email, password, code }) => {
+      const data = await api('/api/auth/register/verify', { method: 'POST', body: { email, password, code } });
       saveSession(data);
       return data.user;
     },
@@ -65,8 +69,18 @@ export function AuthProvider({ children }) {
   );
 
   const value = useMemo(
-    () => ({ token, user, setUser, loading, isAuthenticated: Boolean(token && user), login, register, logout }),
-    [token, user, loading, login, register, logout],
+    () => ({
+      token,
+      user,
+      setUser,
+      loading,
+      isAuthenticated: Boolean(token && user),
+      login,
+      register,
+      confirmRegistration,
+      logout,
+    }),
+    [token, user, loading, login, register, confirmRegistration, logout],
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
