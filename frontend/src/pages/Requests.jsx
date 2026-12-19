@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { api } from '../lib/api';
+import Avatar from '../components/Avatar.jsx';
 import './Requests.css';
 
 // --- Status labels (the database stores them in English) ---
@@ -49,11 +50,17 @@ function RequestCard({ request, kind, busy, onChangeStatus }) {
       </div>
 
       {/* The other person and when the request was made */}
-      <p className="req-meta">
-        {kind === 'received' ? 'Requested by' : 'Request to'} <strong>{request.other_user_name}</strong>
-        {' · '}
-        {formatDate(request.created_at)}
-      </p>
+      <div className="req-meta flex items-center gap-2">
+        <Avatar name={request.other_user_name} url={request.other_user_avatar_url} className="h-8 w-8 text-sm" />
+        <p>
+          {kind === 'received' ? 'Requested by' : 'Request to'}{' '}
+          <Link to={`/users/${request.other_user_id}`} className="font-bold hover:underline">
+            {request.other_user_name}
+          </Link>
+          {' · '}
+          {formatDate(request.created_at)}
+        </p>
+      </div>
 
       {/* Request note, if present */}
       {request.note && <p className="req-note">“{request.note}”</p>}

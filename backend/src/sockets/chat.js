@@ -59,9 +59,9 @@ export default function registerChat(io) {
           [requestId]
         );
 
-        // The other person's name and the material title (for the chat header).
+        // The other person's name and picture, and the material title (for the chat header).
         const { rows: info } = await pool.query(
-          `SELECT u.name AS other_name, m.title AS material_title
+          `SELECT u.name AS other_name, u.avatar_url AS other_avatar_url, m.title AS material_title
              FROM requests r
              JOIN users u ON u.id = CASE WHEN r.owner_id = $2 THEN r.requester_id ELSE r.owner_id END
              JOIN materials m ON m.id = r.material_id
@@ -75,6 +75,7 @@ export default function registerChat(io) {
           messages,
           status: request.status,
           other: info[0]?.other_name,
+          otherAvatarUrl: info[0]?.other_avatar_url,
           material: info[0]?.material_title,
         });
       } catch {
