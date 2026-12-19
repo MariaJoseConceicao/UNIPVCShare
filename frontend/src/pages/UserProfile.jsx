@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, Navigate, useParams } from 'react-router-dom';
 import { useAuth } from '../context/useAuth.js';
 import { api } from '../lib/api.js';
+import Avatar from '../components/Avatar.jsx';
 
 const statusColors = {
   available: 'border-gray-900',
@@ -53,7 +54,10 @@ export default function UserProfile() {
   return (
     <div className="mx-auto max-w-3xl space-y-6 p-4">
       <section className="card p-5">
-        <h1 className="mb-4 text-2xl font-bold text-gray-900">{profile.name}</h1>
+        <div className="mb-4 flex items-center gap-4">
+          <Avatar name={profile.name} url={profile.avatar_url} className="h-20 w-20 text-3xl" />
+          <h1 className="min-w-0 break-words text-2xl font-bold text-gray-900">{profile.name}</h1>
+        </div>
         <dl className="grid grid-cols-[auto,1fr] gap-x-6 gap-y-2 text-sm">
           <dt className="text-gray-500">School</dt>
           <dd className="text-gray-900">{profile.school || '—'}</dd>
