@@ -5,7 +5,8 @@ import { signToken } from '../middleware/auth.js';
 
 const router = Router();
 
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+// Only IPVC addresses can create an account (the email is lowercased first).
+const IPVC_EMAIL_RE = /^[^\s@]+@ipvc\.pt$/;
 const PUBLIC_USER = 'id, name, email, school, created_at';
 
 // POST /api/auth/register  { name, email, password, school? } -> { token, user }
@@ -18,8 +19,8 @@ router.post('/register', async (req, res) => {
   if (!name || !email || !password) {
     return res.status(400).json({ error: 'Name, email and password are required' });
   }
-  if (!EMAIL_RE.test(email)) {
-    return res.status(400).json({ error: 'Invalid email' });
+  if (!IPVC_EMAIL_RE.test(email)) {
+    return res.status(400).json({ error: 'Only IPVC emails (@ipvc.pt) can register' });
   }
   if (password.length < 6) {
     return res.status(400).json({ error: 'Password must have at least 6 characters' });

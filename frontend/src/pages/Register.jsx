@@ -2,6 +2,9 @@ import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/useAuth.js';
 
+// The backend checks this too; here it only gives a faster answer.
+const IPVC_EMAIL_RE = /^[^\s@]+@ipvc\.pt$/i;
+
 const inputClass =
   'input mt-1';
 
@@ -17,6 +20,9 @@ export default function Register() {
   async function handleSubmit(e) {
     e.preventDefault();
     setError('');
+    if (!IPVC_EMAIL_RE.test(form.email.trim())) {
+      return setError('Only IPVC emails (@ipvc.pt) can register');
+    }
     if (form.password.length < 6) return setError('Password must have at least 6 characters');
     if (form.password !== form.confirm) return setError('Passwords do not match');
 
@@ -46,10 +52,12 @@ export default function Register() {
             type="email"
             required
             autoComplete="email"
+            placeholder="name@ipvc.pt"
             value={form.email}
             onChange={update('email')}
             className={inputClass}
           />
+          <span className="mt-1 block text-xs text-gray-500">Only IPVC emails (@ipvc.pt) are accepted.</span>
         </label>
         <label className="block">
           <span className="text-sm text-gray-700">School (optional)</span>
