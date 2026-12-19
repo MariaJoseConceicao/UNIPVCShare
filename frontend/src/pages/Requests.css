@@ -1,0 +1,79 @@
+/* --- Contentor da página --- */
+.req-page { max-width: 720px; margin: var(--sp-5) auto; padding: 0 var(--sp-4); }
+.req-title { font-size: var(--fs-lg); margin-bottom: var(--sp-4); }
+
+/* --- Separadores (mesmo estilo das pílulas de filtro da página principal) --- */
+.req-tabs { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-bottom: var(--sp-4); }
+.req-tab {
+  padding: 6px 14px;
+  border: 1px solid var(--c-line-strong);
+  border-radius: var(--radius-pill);
+  background: var(--c-surface);
+  color: var(--c-ink);
+  font: inherit;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  cursor: pointer;
+}
+.req-tab:hover { border-color: var(--c-ink); }
+.req-tab.active { background: var(--c-ink); color: #fff; border-color: var(--c-ink); }
+
+/* --- Erros e lista vazia --- */
+.req-error {
+  background: var(--c-danger-bg);
+  color: var(--c-danger);
+  padding: var(--sp-2) var(--sp-3);
+  border-radius: var(--radius-md);
+  margin-bottom: var(--sp-3);
+  font-size: var(--fs-sm);
+}
+.req-empty { color: var(--c-muted); text-align: center; margin-top: 32px; }
+
+/* --- Cartões --- */
+.req-list { display: flex; flex-direction: column; gap: var(--sp-3); }
+.req-card {
+  border: 1px solid var(--c-line);
+  border-radius: var(--radius-lg);
+  padding: var(--sp-4);
+  background: var(--c-surface);
+}
+.req-card-top { display: flex; justify-content: space-between; align-items: center; gap: var(--sp-3); }
+.req-material { font-size: 1rem; font-weight: 700; margin: 0; }
+.req-meta { color: var(--c-ink-soft); font-size: var(--fs-sm); margin: 6px 0; }
+.req-note { font-style: italic; color: var(--c-ink-soft); font-size: var(--fs-sm); margin: var(--sp-2) 0; }
+
+/* --- Badges de estado (contornadas, como no histórico do perfil) --- */
+.req-badge {
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  padding: 3px 10px;
+  border: 1px solid var(--c-line-strong);
+  border-radius: var(--radius-pill);
+  background: var(--c-surface);
+  color: var(--c-ink);
+  white-space: nowrap;
+}
+.req-badge-pending { border-style: dashed; }
+.req-badge-accepted { border-color: var(--c-ink); }
+.req-badge-declined,
+.req-badge-cancelled { border-color: var(--c-danger); color: var(--c-danger); }
+.req-badge-completed { background: var(--c-ink); border-color: var(--c-ink); color: #fff; }
+
+/* --- Botões --- */
+.req-actions { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-top: var(--sp-3); }
+.req-btn {
+  padding: 8px 16px;
+  border: 1px solid var(--c-line-strong);
+  border-radius: var(--radius-pill);
+  background: var(--c-surface);
+  color: var(--c-ink);
+  font: inherit;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+.req-btn:hover { border-color: var(--c-ink); }
+.req-btn-primary { background: var(--c-ink); border-color: var(--c-ink); color: #fff; }
+.req-btn-danger { border-color: var(--c-danger); color: var(--c-danger); }
+.req-btn:disabled { opacity: 0.4; cursor: not-allowed; }

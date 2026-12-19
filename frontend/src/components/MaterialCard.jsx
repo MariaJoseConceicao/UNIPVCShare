@@ -1,14 +1,16 @@
 import { Link } from 'react-router-dom';
 import { categoryLabel, MODE_COLORS, modeLabel, STATUS_COLORS, statusLabel } from '../lib/materials.js';
 
+import FavButton from './FavButton.jsx';
+
 // Card used in the Home grid. The whole card opens the product page.
 export default function MaterialCard({ material }) {
   return (
     <Link
       to={`/materials/${material.id}`}
-      className="group flex flex-col overflow-hidden rounded-lg bg-white shadow transition hover:shadow-md"
+      className="group flex flex-col overflow-hidden rounded-2xl border border-gray-200 bg-white transition hover:border-gray-900"
     >
-      <div className="relative aspect-[4/3] bg-gray-100">
+      <div className="relative aspect-[4/3] bg-[var(--c-placeholder)]">
         {material.image_url ? (
           <img
             src={material.image_url}
@@ -21,23 +23,26 @@ export default function MaterialCard({ material }) {
         )}
         {material.status !== 'available' && (
           <span
-            className={`absolute left-2 top-2 rounded px-2 py-0.5 text-xs font-medium ${STATUS_COLORS[material.status] || 'bg-gray-100'}`}
+            className={`absolute left-2 top-2 pill ${STATUS_COLORS[material.status] || ''}`}
           >
             {statusLabel(material.status)}
           </span>
         )}
+
+  
+        <FavButton materialId={material.id} ownerId={material.owner_id} variant="card" />
       </div>
 
       <div className="flex flex-1 flex-col gap-2 p-4">
         <div className="flex flex-wrap gap-1">
-          <span className={`rounded px-2 py-0.5 text-xs font-medium ${MODE_COLORS[material.mode] || 'bg-gray-100'}`}>
+          <span className={`pill ${MODE_COLORS[material.mode] || ''}`}>
             {modeLabel(material.mode)}
           </span>
-          <span className="rounded bg-gray-100 px-2 py-0.5 text-xs font-medium text-gray-700">
+          <span className="pill">
             {categoryLabel(material.category)}
           </span>
         </div>
-        <h3 className="line-clamp-2 font-semibold text-gray-800 group-hover:text-emerald-700">{material.title}</h3>
+        <h3 className="line-clamp-2 font-semibold text-gray-900 group-hover:underline">{material.title}</h3>
         <p className="mt-auto text-xs text-gray-500">
           {material.location} · {material.owner_name}
         </p>

@@ -1,3 +1,119 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* ==========================================================
+   Para mudar o aspeto do site inteiro, alterar só as variáveis em :root.
+   ========================================================== */
+
+@layer base {
+  :root {
+    /* Cores */
+    --c-ink: #111;             /* texto principal e botões primários */
+    --c-ink-soft: #666;        /* texto secundário */
+    --c-muted: #999;           /* placeholders, horas */
+    --c-bg: #f5f5f5;           /* fundo da página */
+    --c-surface: #fff;         /* cartões e painéis */
+    --c-placeholder: #ececec;  /* caixas de imagem */
+    --c-line: #e5e5e5;         /* bordas de cartões */
+    --c-line-strong: #bdbdbd;  /* bordas de inputs, botões e pílulas */
+    --c-danger: #b3261e;
+    --c-danger-bg: #fdecec;
+
+    /* Forma */
+    --radius-lg: 16px;         /* cartões e painéis */
+    --radius-md: 10px;         /* inputs */
+    --radius-pill: 999px;      /* botões, pílulas, badges */
+
+    /* Tipografia */
+    --font: "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif;
+    --fs-xs: 0.72rem;
+    --fs-sm: 0.85rem;
+    --fs-md: 0.95rem;
+    --fs-lg: 1.25rem;
+
+    /* Espaçamento */
+    --sp-1: 4px;
+    --sp-2: 8px;
+    --sp-3: 12px;
+    --sp-4: 16px;
+    --sp-5: 24px;
+  }
+
+  body {
+    font-family: var(--font);
+    font-size: var(--fs-md);
+    color: var(--c-ink);
+    background: var(--c-bg);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  :focus-visible { outline: 2px solid var(--c-ink); outline-offset: 2px; }
+}
+
+@layer components {
+  /* Nome do site na barra de topo */
+  .brand {
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  /* Painel / cartão */
+  .card {
+    background: var(--c-surface);
+    border: 1px solid var(--c-line);
+    border-radius: var(--radius-lg);
+    padding: var(--sp-4);
+  }
+
+  /* Botões (pílula) */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 9px 18px;
+    border: 1px solid var(--c-line-strong);
+    border-radius: var(--radius-pill);
+    background: var(--c-surface);
+    color: var(--c-ink);
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .btn:hover { border-color: var(--c-ink); }
+  .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+  .btn-primary { background: var(--c-ink); border-color: var(--c-ink); color: #fff; }
+  .btn-primary:hover { opacity: 0.88; }
+  .btn-danger { border-color: var(--c-danger); color: var(--c-danger); }
+  .btn-danger:hover { border-color: var(--c-danger); background: var(--c-danger-bg); }
+
+  /* Pílulas / etiquetas (Loan, Giveaway, Available...) */
+  .pill {
+    display: inline-block;
+    padding: 3px 10px;
+    border: 1px solid var(--c-line-strong);
+    border-radius: var(--radius-pill);
+    background: var(--c-surface);
+    color: var(--c-ink);
+    font-size: var(--fs-xs);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  /* Campos de formulário */
+  .input, .select, .textarea {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1px solid var(--c-line-strong);
+    border-radius: var(--radius-md);
+    background: var(--c-surface);
+    color: var(--c-ink);
+    font-size: var(--fs-sm);
+  }
+  .input::placeholder, .textarea::placeholder { color: var(--c-muted); }
+  .input:focus, .select:focus, .textarea:focus { outline: none; border-color: var(--c-ink); }
+  .textarea { resize: vertical; min-height: 120px; }
+}

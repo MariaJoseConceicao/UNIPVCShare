@@ -4,8 +4,8 @@ import { useAuth } from '../context/useAuth.js';
 import { api } from '../lib/api.js';
 
 const statusColors = {
-  available: 'bg-green-100 text-green-800',
-  reserved: 'bg-yellow-100 text-yellow-800',
+  available: 'border-gray-900',
+  reserved: 'border-dashed border-gray-900',
 };
 
 function formatDate(value) {
@@ -38,10 +38,10 @@ export default function UserProfile() {
   if (result.error) {
     return (
       <div className="mx-auto mt-16 max-w-md p-6 text-center">
-        <h1 className="text-2xl font-bold text-gray-800">
+        <h1 className="text-2xl font-bold text-gray-900">
           {result.error.status === 404 ? 'User not found' : 'Could not load user'}
         </h1>
-        <Link to="/" className="mt-4 inline-block text-emerald-700 hover:underline">
+        <Link to="/" className="mt-4 inline-block text-gray-900 underline underline-offset-2 hover:text-gray-600">
           Back to Home
         </Link>
       </div>
@@ -52,8 +52,8 @@ export default function UserProfile() {
 
   return (
     <div className="mx-auto max-w-3xl space-y-6 p-4">
-      <section className="rounded-lg bg-white p-5 shadow">
-        <h1 className="mb-4 text-2xl font-bold text-gray-800">{profile.name}</h1>
+      <section className="card p-5">
+        <h1 className="mb-4 text-2xl font-bold text-gray-900">{profile.name}</h1>
         <dl className="grid grid-cols-[auto,1fr] gap-x-6 gap-y-2 text-sm">
           <dt className="text-gray-500">School</dt>
           <dd className="text-gray-900">{profile.school || '—'}</dd>
@@ -62,8 +62,8 @@ export default function UserProfile() {
         </dl>
       </section>
 
-      <section className="rounded-lg bg-white p-5 shadow">
-        <h2 className="mb-3 text-lg font-semibold text-gray-800">
+      <section className="card p-5">
+        <h2 className="mb-3 text-lg font-semibold text-gray-900">
           Materials <span className="text-sm font-normal text-gray-500">({profile.materials.length})</span>
         </h2>
         {profile.materials.length === 0 ? (
@@ -73,14 +73,14 @@ export default function UserProfile() {
             {profile.materials.map((m) => (
               <li key={m.id} className="flex flex-wrap items-center justify-between gap-2 py-2">
                 <div>
-                  <Link to={`/materials/${m.id}`} className="font-medium text-emerald-700 hover:underline">
+                  <Link to={`/materials/${m.id}`} className="font-medium text-gray-900 underline underline-offset-2 hover:text-gray-600">
                     {m.title}
                   </Link>
                   <p className="text-xs text-gray-500">
                     {m.category} · {m.mode} · {m.location} · {formatDate(m.created_at)}
                   </p>
                 </div>
-                <span className={`rounded px-2 py-0.5 text-xs font-medium ${statusColors[m.status] || 'bg-gray-100'}`}>
+                <span className={`pill ${statusColors[m.status] || ''}`}>
                   {m.status}
                 </span>
               </li>
