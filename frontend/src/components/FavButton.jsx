@@ -44,7 +44,7 @@ export default function FavButton({ materialId, ownerId, variant = 'card' }) {
         type="button"
         onClick={handleClick}
         aria-pressed={active}
-        className="flex items-center gap-2 rounded border border-gray-300 px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50"
+        className="btn gap-2"
       >
         {heart}
         {active ? 'Saved' : 'Save to favourites'}

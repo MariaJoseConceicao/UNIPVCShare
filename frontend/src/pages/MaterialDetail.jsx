@@ -56,8 +56,8 @@ export default function MaterialDetail() {
     const notFound = result.error.status === 404 || result.error.status === 400;
     return (
       <div className="mx-auto mt-16 max-w-md p-6 text-center">
-        <h1 className="text-2xl font-bold text-gray-800">{notFound ? 'Material not found' : 'Could not load material'}</h1>
-        <Link to="/" className="mt-4 inline-block text-emerald-700 hover:underline">
+        <h1 className="text-2xl font-bold text-gray-900">{notFound ? 'Material not found' : 'Could not load material'}</h1>
+        <Link to="/" className="mt-4 inline-block text-gray-900 underline underline-offset-2 hover:text-gray-600">
           Back to Home
         </Link>
       </div>
@@ -69,13 +69,13 @@ export default function MaterialDetail() {
 
   return (
     <div className="mx-auto max-w-5xl p-4">
-      <Link to="/" className="text-sm text-emerald-700 hover:underline">
+      <Link to="/" className="text-sm text-gray-900 underline underline-offset-2 hover:text-gray-600">
         ← Back to materials
       </Link>
 
-      <div className="mt-3 grid gap-6 overflow-hidden rounded-lg bg-white shadow md:grid-cols-2">
+      <div className="card mt-3 grid gap-6 overflow-hidden p-0 md:grid-cols-2">
         {/* Left column: material image (or notice if it has none) */}
-        <div className="flex min-h-64 items-center justify-center bg-gray-100">
+        <div className="flex min-h-64 items-center justify-center bg-[var(--c-placeholder)]">
           {material.image_url ? (
             <img src={material.image_url} alt={material.title} className="max-h-[32rem] w-full object-contain" />
           ) : (
@@ -87,21 +87,21 @@ export default function MaterialDetail() {
         <div className="flex flex-col gap-4 p-6">
           {/* Labels: mode, category and status */}
           <div className="flex flex-wrap gap-2">
-            <span className={`rounded px-2 py-0.5 text-xs font-medium ${MODE_COLORS[material.mode] || 'bg-gray-100'}`}>
+            <span className={`pill ${MODE_COLORS[material.mode] || ''}`}>
               {modeLabel(material.mode)}
             </span>
-            <span className="rounded bg-gray-100 px-2 py-0.5 text-xs font-medium text-gray-700">
+            <span className="pill">
               {categoryLabel(material.category)}
             </span>
             <span
-              className={`rounded px-2 py-0.5 text-xs font-medium ${STATUS_COLORS[material.status] || 'bg-gray-100'}`}
+              className={`pill ${STATUS_COLORS[material.status] || ''}`}
             >
               {statusLabel(material.status)}
             </span>
           </div>
 
           {/* Title and description */}
-          <h1 className="text-2xl font-bold text-gray-800">{material.title}</h1>
+          <h1 className="text-2xl font-bold text-gray-900">{material.title}</h1>
 
           {material.description ? (
             <p className="whitespace-pre-line text-gray-700">{material.description}</p>
@@ -115,7 +115,7 @@ export default function MaterialDetail() {
             <dd className="text-gray-900">{material.location}</dd>
             <dt className="text-gray-500">Shared by</dt>
             <dd className="text-gray-900">
-              <Link to={`/users/${material.owner_id}`} className="text-emerald-700 hover:underline">
+              <Link to={`/users/${material.owner_id}`} className="text-gray-900 underline underline-offset-2 hover:text-gray-600">
                 {material.owner_name}
               </Link>
             </dd>
@@ -130,7 +130,7 @@ export default function MaterialDetail() {
                 <div className="flex flex-wrap gap-2">
                   <Link
                     to={`/materials/${material.id}/edit`}
-                    className="rounded bg-emerald-600 px-4 py-2 text-sm font-medium text-white hover:bg-emerald-700"
+                    className="btn btn-primary"
                   >
                     Edit
                   </Link>
@@ -138,7 +138,7 @@ export default function MaterialDetail() {
                     type="button"
                     onClick={handleDelete}
                     disabled={deleting}
-                    className="rounded border border-red-300 px-4 py-2 text-sm font-medium text-red-700 hover:bg-red-50 disabled:opacity-60"
+                    className="btn btn-danger"
                   >
                     {deleting ? 'Deleting…' : 'Delete'}
                   </button>
@@ -153,7 +153,7 @@ export default function MaterialDetail() {
                 <Link
                   to="/login"
                   state={{ from: { pathname: `/materials/${material.id}` } }}
-                  className="text-emerald-700 hover:underline"
+                  className="text-gray-900 underline underline-offset-2 hover:text-gray-600"
                 >
                   Log in
                 </Link>{' '}

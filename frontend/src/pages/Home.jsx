@@ -8,7 +8,7 @@ import { CATEGORIES, LOCATIONS, MODES } from '../lib/materials.js';
 const FILTERS = ['search', 'location', 'category', 'mode'];
 
 const selectClass =
-  'rounded border border-gray-300 bg-white px-3 py-2 text-sm focus:border-emerald-500 focus:outline-none';
+  'select w-auto';
 
 // Home: list of materials with search and filters.
 // The filters live in the address (e.g. /?mode=lend&location=Ponte+de+Lima),
@@ -63,31 +63,31 @@ export default function Home() {
     <div className="mx-auto max-w-6xl space-y-6 p-4">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold text-gray-800">Shared materials</h1>
+          <h1 className="text-2xl font-bold text-gray-900">Shared materials</h1>
           <p className="text-sm text-gray-500">Books, notes, calculators and more from IPVC students.</p>
         </div>
         {isAuthenticated && (
           <Link
             to="/add"
-            className="rounded bg-emerald-600 px-4 py-2 text-sm font-medium text-white hover:bg-emerald-700"
+            className="btn btn-primary"
           >
             + Add material
           </Link>
         )}
       </div>
 
-      <section className="space-y-3 rounded-lg bg-white p-4 shadow">
+      <section className="space-y-3 card">
         <form onSubmit={handleSearch} className="flex gap-2">
           <input
             type="search"
             value={searchText}
             onChange={(e) => setSearchText(e.target.value)}
             placeholder="Search by title or description…"
-            className="w-full rounded border border-gray-300 px-3 py-2 text-sm focus:border-emerald-500 focus:outline-none"
+            className="input"
           />
           <button
             type="submit"
-            className="rounded bg-emerald-600 px-4 py-2 text-sm font-medium text-white hover:bg-emerald-700"
+            className="btn btn-primary"
           >
             Search
           </button>
@@ -134,7 +134,7 @@ export default function Home() {
             ))}
           </select>
           {hasFilters && (
-            <button type="button" onClick={clearFilters} className="text-sm text-emerald-700 hover:underline">
+            <button type="button" onClick={clearFilters} className="text-sm text-gray-900 underline underline-offset-2 hover:text-gray-600">
               Clear filters
             </button>
           )}

@@ -5,7 +5,7 @@ import { api } from '../lib/api.js';
 import { CATEGORIES, LOCATIONS, MODES, STATUSES } from '../lib/materials.js';
 
 const inputClass =
-  'mt-1 w-full rounded border border-gray-300 px-3 py-2 focus:border-emerald-500 focus:outline-none';
+  'input mt-1';
 
 const MAX_IMAGE_SIZE = 5 * 1024 * 1024; // same limit as the backend
 const IMAGE_TYPES = ['image/jpeg', 'image/png', 'image/webp', 'image/gif'];
@@ -114,10 +114,10 @@ export default function AddTopic() {
   if (isEdit && (loaded.error || loaded.material?.owner_id !== user?.id)) {
     return (
       <div className="mx-auto mt-16 max-w-md p-6 text-center">
-        <h1 className="text-2xl font-bold text-gray-800">
+        <h1 className="text-2xl font-bold text-gray-900">
           {loaded.error?.status === 404 ? 'Material not found' : loaded.error ? 'Could not load material' : 'You can only edit your own materials'}
         </h1>
-        <Link to="/" className="mt-4 inline-block text-emerald-700 hover:underline">
+        <Link to="/" className="mt-4 inline-block text-gray-900 underline underline-offset-2 hover:text-gray-600">
           Back to Home
         </Link>
       </div>
@@ -128,8 +128,8 @@ export default function AddTopic() {
 
   return (
     <div className="mx-auto max-w-2xl p-4">
-      <div className="rounded-lg bg-white p-6 shadow">
-        <h1 className="mb-6 text-2xl font-bold text-gray-800">{isEdit ? 'Edit material' : 'Add material'}</h1>
+      <div className="card p-6">
+        <h1 className="mb-6 text-2xl font-bold text-gray-900">{isEdit ? 'Edit material' : 'Add material'}</h1>
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <label className="block">
@@ -214,7 +214,7 @@ export default function AddTopic() {
               type="file"
               accept={IMAGE_TYPES.join(',')}
               onChange={handleFile}
-              className="mt-2 block w-full text-sm text-gray-600 file:mr-3 file:rounded file:border-0 file:bg-emerald-50 file:px-3 file:py-2 file:text-sm file:font-medium file:text-emerald-700 hover:file:bg-emerald-100"
+              className="mt-2 block w-full text-sm text-gray-600 file:mr-3 file:rounded-full file:border-0 file:bg-gray-900 file:px-4 file:py-2 file:text-sm file:font-semibold file:text-white hover:file:opacity-90"
             />
             {isEdit && currentImage && !file && (
               <label className="mt-2 flex items-center gap-2 text-sm text-gray-700">
@@ -230,14 +230,14 @@ export default function AddTopic() {
             <button
               type="submit"
               disabled={saving}
-              className="rounded bg-emerald-600 px-4 py-2 font-medium text-white hover:bg-emerald-700 disabled:opacity-60"
+              className="btn btn-primary"
             >
               {saving ? 'Saving…' : isEdit ? 'Save changes' : 'Publish'}
             </button>
             <button
               type="button"
               onClick={() => navigate(-1)}
-              className="rounded border border-gray-300 px-4 py-2 hover:bg-gray-50"
+              className="btn"
             >
               Cancel
             </button>

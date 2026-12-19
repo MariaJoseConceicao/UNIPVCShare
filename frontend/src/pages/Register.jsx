@@ -3,7 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/useAuth.js';
 
 const inputClass =
-  'mt-1 w-full rounded border border-gray-300 px-3 py-2 focus:border-emerald-500 focus:outline-none';
+  'input mt-1';
 
 export default function Register() {
   const { register } = useAuth();
@@ -33,8 +33,8 @@ export default function Register() {
   }
 
   return (
-    <div className="mx-auto mt-12 max-w-sm rounded-lg bg-white p-6 shadow">
-      <h1 className="mb-6 text-2xl font-bold text-gray-800">Create account</h1>
+    <div className="mx-auto mt-12 max-w-sm card p-6">
+      <h1 className="mb-6 text-2xl font-bold text-gray-900">Create account</h1>
       <form onSubmit={handleSubmit} className="space-y-4">
         <label className="block">
           <span className="text-sm text-gray-700">Name</span>
@@ -86,14 +86,14 @@ export default function Register() {
         <button
           type="submit"
           disabled={submitting}
-          className="w-full rounded bg-emerald-600 py-2 font-medium text-white hover:bg-emerald-700 disabled:opacity-60"
+          className="btn btn-primary w-full"
         >
           {submitting ? 'Creating…' : 'Register'}
         </button>
       </form>
       <p className="mt-4 text-center text-sm text-gray-600">
         Already have an account?{' '}
-        <Link to="/login" className="text-emerald-700 hover:underline">
+        <Link to="/login" className="text-gray-900 underline underline-offset-2 hover:text-gray-600">
           Log in
         </Link>
       </p>

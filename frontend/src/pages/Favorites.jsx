@@ -33,13 +33,13 @@ export default function Favorites() {
 
   return (
     <div className="mx-auto max-w-5xl p-4">
-      <h1 className="mb-4 text-2xl font-bold text-gray-800">My favourites</h1>
+      <h1 className="mb-4 text-2xl font-bold text-gray-900">My favourites</h1>
 
       {/* No favourites: invite the user to explore materials */}
       {visible.length === 0 ? (
-        <div className="rounded-lg bg-white p-8 text-center shadow">
+        <div className="card p-8 text-center">
           <p className="text-gray-600">You haven&apos;t saved any materials yet.</p>
-          <Link to="/" className="mt-3 inline-block text-emerald-700 hover:underline">
+          <Link to="/" className="mt-3 inline-block text-gray-900 underline underline-offset-2 hover:text-gray-600">
             Browse materials
           </Link>
         </div>

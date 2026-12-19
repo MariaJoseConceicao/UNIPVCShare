@@ -3,8 +3,8 @@ import { useAuth } from '../context/useAuth.js';
 
 // Menu link style: the current page link is highlighted.
 const linkClass = ({ isActive }) =>
-  `px-3 py-2 rounded-md text-sm font-medium ${
-    isActive ? 'bg-emerald-700 text-white' : 'text-emerald-50 hover:bg-emerald-500'
+  `btn px-3 py-1.5 ${
+    isActive ? 'btn-primary' : ''
   }`;
 
 export default function Navbar() {
@@ -18,11 +18,11 @@ export default function Navbar() {
   }
 
   return (
-    <nav className="bg-emerald-600 shadow">
-      <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-2 px-4 py-3">
+    <nav className="border-b border-gray-200 bg-white">
+      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-4 py-3">
         {/* App name: links to Home */}
-        <Link to="/" className="text-lg font-bold text-white">
-          UNIPVCShare
+        <Link to="/" className="brand text-base">
+          UNIPVC Share
         </Link>
 
         <div className="flex flex-wrap items-center gap-1">
@@ -49,7 +49,7 @@ export default function Navbar() {
               <button
                 type="button"
                 onClick={handleLogout}
-                className="ml-1 rounded-md bg-white px-3 py-2 text-sm font-medium text-emerald-700 hover:bg-emerald-50"
+                className="btn ml-1 px-3 py-1.5"
               >
                 Log out
               </button>

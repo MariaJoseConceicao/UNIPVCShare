@@ -53,13 +53,13 @@ export default function RequestButton({ material, user, isOwner }) {
         maxLength={500}
         rows={3}
         placeholder="Add a message for the owner (optional)"
-        className="w-full rounded border border-gray-300 p-2 text-sm"
+        className="textarea min-h-0"
       />
       <button
         type="button"
         onClick={handleRequest}
         disabled={sending}
-        className="rounded bg-emerald-600 px-4 py-2 text-sm font-medium text-white hover:bg-emerald-700 disabled:opacity-60"
+        className="btn btn-primary"
       >
         {sending ? 'Sending…' : 'Request this material'}
       </button>

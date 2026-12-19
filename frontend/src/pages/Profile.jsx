@@ -5,22 +5,22 @@ import { api } from '../lib/api.js';
 import ChangePassword from '../components/ChangePassword.jsx';
 
 const inputClass =
-  'mt-1 w-full rounded border border-gray-300 px-3 py-2 focus:border-emerald-500 focus:outline-none';
+  'input mt-1';
 
 const statusColors = {
-  available: 'bg-green-100 text-green-800',
-  reserved: 'bg-yellow-100 text-yellow-800',
-  closed: 'bg-gray-200 text-gray-700',
-  pending: 'bg-yellow-100 text-yellow-800',
-  accepted: 'bg-green-100 text-green-800',
-  declined: 'bg-red-100 text-red-800',
-  completed: 'bg-blue-100 text-blue-800',
-  cancelled: 'bg-gray-200 text-gray-700',
+  available: 'border-gray-900',
+  reserved: 'border-dashed border-gray-900',
+  closed: 'border-gray-900 bg-gray-900 text-white',
+  pending: 'border-dashed border-gray-900',
+  accepted: 'border-gray-900',
+  declined: 'border-red-600 text-red-700',
+  completed: 'border-gray-900 bg-gray-900 text-white',
+  cancelled: 'border-red-600 text-red-700',
 };
 
 function Badge({ status }) {
   return (
-    <span className={`rounded px-2 py-0.5 text-xs font-medium ${statusColors[status] || 'bg-gray-100'}`}>
+    <span className={`pill ${statusColors[status] || ''}`}>
       {status}
     </span>
   );
@@ -32,8 +32,8 @@ function formatDate(value) {
 
 function Section({ title, empty, children, count }) {
   return (
-    <section className="rounded-lg bg-white p-5 shadow">
-      <h2 className="mb-3 text-lg font-semibold text-gray-800">
+    <section className="card p-5">
+      <h2 className="mb-3 text-lg font-semibold text-gray-900">
         {title} <span className="text-sm font-normal text-gray-500">({count})</span>
       </h2>
       {count === 0 ? <p className="text-sm text-gray-500">{empty}</p> : <ul className="divide-y">{children}</ul>}
@@ -45,12 +45,12 @@ function RequestItem({ request, otherLabel }) {
   return (
     <li className="flex flex-wrap items-center justify-between gap-2 py-2">
       <div>
-        <Link to={`/materials/${request.material_id}`} className="font-medium text-emerald-700 hover:underline">
+        <Link to={`/materials/${request.material_id}`} className="font-medium text-gray-900 underline underline-offset-2 hover:text-gray-600">
           {request.material_title}
         </Link>
         <p className="text-xs text-gray-500">
           {otherLabel}:{' '}
-          <Link to={`/users/${request.other_user_id}`} className="text-emerald-700 hover:underline">
+          <Link to={`/users/${request.other_user_id}`} className="text-gray-900 underline underline-offset-2 hover:text-gray-600">
             {request.other_user_name}
           </Link>{' '}
           · {formatDate(request.created_at)}
@@ -101,14 +101,14 @@ export default function Profile() {
 
   return (
     <div className="mx-auto max-w-3xl space-y-6 p-4">
-      <section className="rounded-lg bg-white p-5 shadow">
+      <section className="card p-5">
         <div className="mb-4 flex items-center justify-between">
-          <h1 className="text-2xl font-bold text-gray-800">My profile</h1>
+          <h1 className="text-2xl font-bold text-gray-900">My profile</h1>
           {!editing && (
             <button
               type="button"
               onClick={startEditing}
-              className="rounded bg-emerald-600 px-3 py-1.5 text-sm font-medium text-white hover:bg-emerald-700"
+              className="btn btn-primary"
             >
               Edit
             </button>
@@ -139,14 +139,14 @@ export default function Profile() {
               <button
                 type="submit"
                 disabled={saving}
-                className="rounded bg-emerald-600 px-4 py-2 text-sm font-medium text-white hover:bg-emerald-700 disabled:opacity-60"
+                className="btn btn-primary"
               >
                 {saving ? 'Saving…' : 'Save'}
               </button>
               <button
                 type="button"
                 onClick={() => setEditing(false)}
-                className="rounded border border-gray-300 px-4 py-2 text-sm hover:bg-gray-50"
+                className="btn"
               >
                 Cancel
               </button>
@@ -177,7 +177,7 @@ export default function Profile() {
             {history.materials.map((m) => (
               <li key={m.id} className="flex flex-wrap items-center justify-between gap-2 py-2">
                 <div>
-                  <Link to={`/materials/${m.id}`} className="font-medium text-emerald-700 hover:underline">
+                  <Link to={`/materials/${m.id}`} className="font-medium text-gray-900 underline underline-offset-2 hover:text-gray-600">
                     {m.title}
                   </Link>
                   <p className="text-xs text-gray-500">

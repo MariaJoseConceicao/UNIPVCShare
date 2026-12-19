@@ -30,7 +30,7 @@ export default function App() {
       <AuthProvider>
         {/* Favorites: loads the list once and shares it with the cards and material page */}
         <FavoritesProvider>
-          <div className="min-h-screen bg-gray-50">
+          <div className="min-h-screen">
             <Navbar />
             <Routes>
               {/* --- Public routes (accessible to anyone) --- */}

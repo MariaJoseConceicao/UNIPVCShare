@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { api } from '../lib/api.js';
 
 const inputClass =
-  'mt-1 w-full rounded border border-gray-300 px-3 py-2 focus:border-emerald-500 focus:outline-none';
+  'input mt-1';
 
 const EMPTY = { currentPassword: '', newPassword: '', confirm: '' };
 
@@ -46,14 +46,14 @@ export default function ChangePassword() {
   }
 
   return (
-    <section className="rounded-lg bg-white p-5 shadow">
+    <section className="card p-5">
       <div className="flex items-center justify-between">
-        <h2 className="text-lg font-semibold text-gray-800">Password</h2>
+        <h2 className="text-lg font-semibold text-gray-900">Password</h2>
         {!open && (
           <button
             type="button"
             onClick={openForm}
-            className="rounded border border-gray-300 px-3 py-1.5 text-sm hover:bg-gray-50"
+            className="btn"
           >
             Change password
           </button>
@@ -101,14 +101,14 @@ export default function ChangePassword() {
             <button
               type="submit"
               disabled={saving}
-              className="rounded bg-emerald-600 px-4 py-2 text-sm font-medium text-white hover:bg-emerald-700 disabled:opacity-60"
+              className="btn btn-primary"
             >
               {saving ? 'Saving…' : 'Save password'}
             </button>
             <button
               type="button"
               onClick={() => setOpen(false)}
-              className="rounded border border-gray-300 px-4 py-2 text-sm hover:bg-gray-50"
+              className="btn"
             >
               Cancel
             </button>
