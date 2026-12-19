@@ -155,7 +155,8 @@ router.get('/me/history', async (req, res) => {
       pool.query(
         `SELECT r.id, r.status, r.note, r.created_at, r.updated_at,
                 m.id AS material_id, m.title AS material_title,
-                u.id AS other_user_id, u.name AS other_user_name
+                u.id AS other_user_id, u.name AS other_user_name,
+                u.avatar_url AS other_user_avatar_url
            FROM requests r
            JOIN materials m ON m.id = r.material_id
            JOIN users u ON u.id = r.owner_id
@@ -166,7 +167,8 @@ router.get('/me/history', async (req, res) => {
       pool.query(
         `SELECT r.id, r.status, r.note, r.created_at, r.updated_at,
                 m.id AS material_id, m.title AS material_title,
-                u.id AS other_user_id, u.name AS other_user_name
+                u.id AS other_user_id, u.name AS other_user_name,
+                u.avatar_url AS other_user_avatar_url
            FROM requests r
            JOIN materials m ON m.id = r.material_id
            JOIN users u ON u.id = r.requester_id

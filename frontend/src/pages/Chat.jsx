@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { io } from 'socket.io-client';
 import { TOKEN_KEY } from '../lib/api';
+import Avatar from '../components/Avatar.jsx';
 import './Chat.css';
 
 // Statuses in which the chat accepts messages (matches the backend).
@@ -18,7 +19,7 @@ export default function Chat() {
   const [text, setText] = useState('');
   const [error, setError] = useState('');
   const [connected, setConnected] = useState(false);
-  const [info, setInfo] = useState({ other: '', material: '', status: 'pending' });
+  const [info, setInfo] = useState({ other: '', avatarUrl: null, material: '', status: 'pending' });
   // My ID is provided by the server (from the token) when I join the room.
   const [myId, setMyId] = useState(null);
   const socketRef = useRef(null);
@@ -42,7 +43,12 @@ export default function Chat() {
       if (!res.ok) return setError(res.error);
       setMyId(res.me);
       setMessages(res.messages);
-      setInfo({ other: res.other || '', material: res.material || '', status: res.status });
+      setInfo({
+        other: res.other || '',
+        avatarUrl: res.otherAvatarUrl || null,
+        material: res.material || '',
+        status: res.status,
+      });
     });
 
     // New messages (only for this request).
@@ -71,13 +77,12 @@ export default function Chat() {
 
   // The chat only accepts messages when the request has certain statuses.
   const canSend = CHAT_STATUSES.includes(info.status);
-  const initial = (info.other || '?').charAt(0).toUpperCase();
 
   return (
     <div className="chat-page">
       {/* Header: avatar, the other person's name, and the requested material */}
       <header className="chat-header">
-        <div className="chat-avatar chat-avatar-lg">{initial}</div>
+        <Avatar name={info.other} url={info.avatarUrl} className="chat-avatar chat-avatar-lg" />
         <div>
           <div className="chat-title">{info.other || 'Chat'}</div>
           {info.material && <div className="chat-subtitle">{info.material}</div>}
@@ -111,7 +116,7 @@ export default function Chat() {
                 {/* Show the avatar only on the group's last message (and only for theirs). */}
                 {!mine && (
                   endsGroup
-                    ? <div className="chat-avatar">{initial}</div>
+                    ? <Avatar name={info.other} url={info.avatarUrl} className="chat-avatar" />
                     : <div className="chat-avatar-spacer" />
                 )}
                 <div

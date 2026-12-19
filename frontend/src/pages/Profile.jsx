@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { useAuth } from '../context/useAuth.js';
 import { api } from '../lib/api.js';
 import ChangePassword from '../components/ChangePassword.jsx';
+import ProfilePicture from '../components/ProfilePicture.jsx';
 
 const inputClass =
   'input mt-1';
@@ -165,6 +166,8 @@ export default function Profile() {
           </dl>
         )}
       </section>
+
+      <ProfilePicture />
 
       <ChangePassword />
 
